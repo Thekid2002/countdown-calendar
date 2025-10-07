@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "name": "Thomas' (24) Fødselsdag",
+    "time": "2026-03-30T06:00:00Z",
+    "favorite": false
+  },
+  {
+    "id": 2,
+    "name": "Saras (24) Fødselsdag",
+    "time": "2026-01-11T07:00:00Z",
+    "favorite": false
+  },
+  {
+    "id": 3,
+    "name": "Projekt Aflevering",
+    "time": "2025-12-22T09:00:00Z",
+    "favorite": false
+  },
+  {
+    "id": 4,
+    "name": "Jul",
+    "time": "2025-12-23T23:00:00Z",
+    "favorite": false
+  },
+  {
+    "id": 5,
+    "name": "Årsdag",
+    "time": "2025-11-26T07:00:00Z",
+    "favorite": false
+  },
+  {
+    "id": 6,
+    "name": "Kandidat Færdig",
+    "time": "2027-06-30T08:00:00Z",
+    "favorite": false
+  },
+  {
+    "id": 8,
+    "name": "Haloween",
+    "time": "2025-10-31T06:00:00Z",
+    "favorite": false
+  },
+  {
+    "id": 9,
+    "name": "Isaks (2) Fødselsdag",
+    "time": "2025-11-03T07:00:00Z",
+    "favorite": false
+  }
+]
