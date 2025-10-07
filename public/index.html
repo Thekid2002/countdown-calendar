@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Countdown Manager</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+<h1>Countdowns</h1>
+<form id="eventForm">
+    <input type="text" id="name" placeholder="Event name" required>
+    <input type="datetime-local" id="time" required>
+    <button type="submit">Add</button>
+</form>
+
+<div class="controls">
+    <label for="granularity">Show countdown:</label>
+    <select id="granularity">
+        <option value="ymdhms">Years → Months → Days → Hours → Minutes → Seconds</option>
+        <option value="mdhms">Months → Days → Hours → Minutes → Seconds</option>
+        <option value="dhms">Days → Hours → Minutes → Seconds</option>
+    </select>
+
+    <label for="search">Search events</label>
+    <input type="text" id="search" placeholder="Search events">
+</div>
+
+<ul id="list"></ul>
+
+<script src="index.js"></script>
+</body>
+</html>

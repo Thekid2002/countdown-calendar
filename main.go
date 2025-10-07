@@ -34,10 +34,55 @@ func withCORS(next http.Handler) http.Handler {
 	})
 }
 
-func indexHandler(w http.ResponseWriter, r *http.Request) {
+func indexHtmlHandler(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "text/html")
 
-	content, err := embeddedFiles.ReadFile("index.html")
+	content, err := embeddedFiles.ReadFile("public/index.html")
+	if err != nil {
+		fmt.Println("Error reading file:", err)
+		http.Error(w, "Internal Server Error", http.StatusInternalServerError)
+		return
+	}
+
+	_, err = w.Write(content)
+	if err != nil {
+		fmt.Println("Error writing response:", err)
+	}
+}
+
+func indexCssHandler(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Content-Type", "text/css")
+	content, err := embeddedFiles.ReadFile("public/index.css")
+	if err != nil {
+		fmt.Println("Error reading file:", err)
+		http.Error(w, "Internal Server Error", http.StatusInternalServerError)
+		return
+	}
+
+	_, err = w.Write(content)
+	if err != nil {
+		fmt.Println("Error writing response:", err)
+	}
+}
+
+func indexJsHandler(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Content-Type", "text/javascript")
+	content, err := embeddedFiles.ReadFile("public/index.js")
+	if err != nil {
+		fmt.Println("Error reading file:", err)
+		http.Error(w, "Internal Server Error", http.StatusInternalServerError)
+		return
+	}
+
+	_, err = w.Write(content)
+	if err != nil {
+		fmt.Println("Error writing response:", err)
+	}
+}
+
+func faviconHandler(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Content-Type", "image/x-icon")
+	content, err := embeddedFiles.ReadFile("public/favicon.ico")
 	if err != nil {
 		fmt.Println("Error reading file:", err)
 		http.Error(w, "Internal Server Error", http.StatusInternalServerError)
@@ -208,7 +253,10 @@ func saveEvents() {
 	loadEvents()
 }
 
-//go:embed index.html
+//go:embed public/index.html
+//go:embed public/index.css
+//go:embed public/index.js
+//go:embed public/favicon.ico
 var embeddedFiles embed.FS
 
 func openBrowser(url string) {
@@ -238,7 +286,10 @@ func main() {
 	loadEvents()
 
 	mux := http.NewServeMux()
-	mux.HandleFunc("/", indexHandler)
+	mux.HandleFunc("/", indexHtmlHandler)
+	mux.HandleFunc("/index.css", indexCssHandler)
+	mux.HandleFunc("/index.js", indexJsHandler)
+	mux.HandleFunc("/favicon.ico", faviconHandler)
 	mux.HandleFunc("/events", getEventsHandler)
 	mux.HandleFunc("/addevent", addEventHandler)
 	mux.HandleFunc("/deleteevent", deleteEventHandler)
